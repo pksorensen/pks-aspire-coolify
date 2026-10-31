@@ -16,4 +16,15 @@
     <ProjectReference Include="..\Api\HelloWorldApp.Api.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Aspire 13.6+ dashboards persist telemetry in SQLite under ~/.aspire and, once the
+         retention caps are hit, rewrite the database at 5-16 MB/s for as long as the AppHost
+         runs. On our host that array also serves production, so appsettings.json pins the
+         dashboard to PersistenceMode=None (temp database, deleted on shutdown). The AppHost
+         reads appsettings.json from the project directory (verified on 13.6.1: the source
+         file wins, the bin copy alone is ignored); the copy below is for runs that only
+         have the built output. -->
+    <Content Include="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
