@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.2.2">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -12,8 +12,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\..\src\Aspire.Hosting.Coolify\Aspire.Hosting.Coolify.csproj" IsAspireProjectResource="false" />
-    <ProjectReference Include="..\Api\HelloWorldApp.Api.csproj" />
+    <!-- Generates Projects.HelloWorldApp_Api for AddProject<T>; without Aspire.AppHost.Sdk
+         the marker has to be explicit. -->
+    <ProjectReference Include="..\Api\HelloWorldApp.Api.csproj" IsAspireProjectResource="true" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
 </Project>

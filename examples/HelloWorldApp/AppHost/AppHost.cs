@@ -17,7 +17,12 @@ var (registry, registryTarget) = builder.AddPksAgentRegistry("pks-registry");
 // canonical Aspire pattern (ADR-007) for declaring "this workload pushes
 // here." FT-016 will make our publisher honour that against the in-project
 // registry; today it's documented intent.
+// AddProject is obsolete in Aspire 17 (CS0618), but ContainerisabilityFilter
+// only recognises ProjectResource, not the new DotnetProjectResource that
+// AddDotnetProject returns. Stay on the legacy model until the filter does.
+#pragma warning disable CS0618
 var api = builder.AddProject<Projects.HelloWorldApp_Api>("api")
+#pragma warning restore CS0618
     .WithContainerRegistry(registryTarget)
     .WaitFor(registry);
 
